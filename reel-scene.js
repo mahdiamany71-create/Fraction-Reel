@@ -587,8 +587,8 @@ window.REEL = (function () {
       g.lineWidth = 12;
       g.lineCap = 'round';
       g.beginPath();
-      g.moveTo(CX - 262 * lg, 790);
-      g.lineTo(CX + 262 * lg, 790);
+      g.moveTo(CX - 340 * lg, 790);
+      g.lineTo(CX + 340 * lg, 790);
       g.stroke();
       g.restore();
     }
