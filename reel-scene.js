@@ -114,6 +114,37 @@ window.REEL = (function () {
     }
   }
 
+  // عبارت‌های ریاضی را تکه‌تکه و از چپ به راست می‌چیند تا جهت‌نمایی مرورگر ترتیبشان را به هم نریزد
+  function pieces(cx, cy, parts, size, weight, color, alpha, gap) {
+    if (alpha <= 0.002) return;
+    gap = gap == null ? size * 0.32 : gap;
+    var i, w = [], total = 0;
+    for (i = 0; i < parts.length; i++) {
+      g.font = weight + ' ' + ((parts[i].s || size)) + 'px ' + FONT;
+      w[i] = g.measureText(parts[i].t).width;
+      total += w[i];
+    }
+    total += gap * (parts.length - 1);
+    var x = cx - total / 2;
+    g.save();
+    g.globalAlpha = alpha;
+    g.direction = 'ltr';
+    g.textAlign = 'left';
+    g.textBaseline = 'middle';
+    for (i = 0; i < parts.length; i++) {
+      g.font = weight + ' ' + ((parts[i].s || size)) + 'px ' + FONT;
+      g.fillStyle = parts[i].c || color;
+      g.fillText(parts[i].t, x, cy);
+      x += w[i] + gap;
+    }
+    g.restore();
+  }
+  function P2(list) {
+    var out = [];
+    for (var i = 0; i < list.length; i++) out.push({ t: list[i] });
+    return out;
+  }
+
   // کسر ایستاده (صورت روی خط، مخرج زیر خط)
   function fraction(cx, cy, num, den, size, alpha, scale, color) {
     if (alpha <= 0.002) return;
@@ -244,7 +275,7 @@ window.REEL = (function () {
       fraction(540, 1290, '\u06F1\u06F2', '\u06F3\u06F0', 150, ca, 0.86 + 0.14 * bk(t, 2.05, 0.5));
     }
 
-    pill(CX, 1630, '\u06F1\u06F2/\u06F3\u06F0 را چطور ساده کنیم؟', 46, 800, C.violet, C.violetSoft, null,
+    pill(CX, 1596, '\u06F1\u06F2/\u06F3\u06F0 را چطور ساده کنیم؟', 46, 800, C.violet, C.violetSoft, null,
       ea(t, 2.75, 0.45) * k, 0.94 + 0.06 * bk(t, 2.75, 0.5));
   }
 
@@ -473,18 +504,18 @@ window.REEL = (function () {
       g.globalAlpha = ca;
       softShadow(true);
       g.fillStyle = C.white;
-      rr(120, 470, 840, 510, 48);
+      rr(120, 430, 840, 470, 48);
       g.fill();
       softShadow(false);
       g.strokeStyle = C.teal;
       g.lineWidth = 6;
-      rr(120, 470, 840, 510, 48);
+      rr(120, 430, 840, 470, 48);
       g.stroke();
       g.restore();
     }
 
     var na = ea(t, 21.75, 0.42) * k;
-    if (na > 0.002) T('\u06F2', 540, 610, 190, 900, C.ink, na, 0.86 + 0.14 * bk(t, 21.75, 0.5));
+    if (na > 0.002) T('\u06F2', 540, 540, 190, 900, C.ink, na, 0.86 + 0.14 * bk(t, 21.75, 0.5));
 
     var lg = ea(t, 21.6, 0.35);
     if (lg > 0.002) {
@@ -494,21 +525,22 @@ window.REEL = (function () {
       g.lineWidth = 12;
       g.lineCap = 'round';
       g.beginPath();
-      g.moveTo(540 - 190 * lg, 760);
-      g.lineTo(540 + 190 * lg, 760);
+      g.moveTo(540 - 190 * lg, 665);
+      g.lineTo(540 + 190 * lg, 665);
       g.stroke();
       g.restore();
     }
 
     var da = ea(t, 22.0, 0.42) * k;
-    if (da > 0.002) T('\u06F5', 540, 900, 190, 900, C.ink, da, 0.86 + 0.14 * bk(t, 22.0, 0.5));
+    if (da > 0.002) T('\u06F5', 540, 790, 190, 900, C.ink, da, 0.86 + 0.14 * bk(t, 22.0, 0.5));
 
-    checkBadge(852, 566, 60, ea(t, 22.5, 0.4) * k, 0.6 + 0.4 * bk(t, 22.5, 0.5));
+    checkBadge(852, 520, 60, ea(t, 22.5, 0.4) * k, 0.6 + 0.4 * bk(t, 22.5, 0.5));
 
-    pill(CX, 1058, 'کسر ساده شد!', 58, 900, C.teal, C.tealSoft, null,
+    pill(CX, 972, 'کسر ساده شد!', 56, 900, C.teal, C.tealSoft, null,
       ea(t, 22.9, 0.45) * k, 0.9 + 0.1 * bk(t, 22.9, 0.5));
 
-    T('۱۲/۳۰ = ۲/۵', CX, 1176, 78, 900, C.ink, ea(t, 23.5, 0.45) * k, 1, 'center', 'ltr');
+    pieces(CX, 1082, P2(['۱۲', '/', '۳۰', '=', '۲', '/', '۵']), 78, 900, C.ink,
+      ea(t, 23.5, 0.45) * k, 18);
 
     var sa = ea(t, 24.2, 0.45) * k;
     if (sa > 0.002) {
@@ -518,17 +550,20 @@ window.REEL = (function () {
       g.translate(0, slide);
       softShadow(true);
       g.fillStyle = C.yellowSoft;
-      rr(120, 1265, 840, 370, 44);
+      rr(120, 1170, 840, 420, 44);
       g.fill();
       softShadow(false);
       g.strokeStyle = '#F3D486';
       g.lineWidth = 4;
-      rr(120, 1265, 840, 370, 44);
+      rr(120, 1170, 840, 420, 44);
       g.stroke();
 
-      T('راه میانبر', CX, 1330, 46, 900, '#8A5A00', 1, 1);
-      T('بزرگ‌ترین مقسوم‌علیه مشترک ۱۲ و ۳۰ می‌شود ۶', CX, 1420, 44, 800, C.ink, 1, 1);
-      T('۱۲ ÷ ۶ = ۲     و     ۳۰ ÷ ۶ = ۵', CX, 1512, 44, 800, C.ink, 1, 1, 'center', 'ltr');
+      T('راه میانبر', CX, 1232, 46, 900, '#8A5A00', 1, 1);
+      var fsh = fit('بزرگ‌ترین مقسوم‌علیه مشترک ۱۲ و ۳۰ می‌شود ۶', 750, 42, 800, 28);
+      T('بزرگ‌ترین مقسوم‌علیه مشترک ۱۲ و ۳۰ می‌شود ۶', CX, 1318, fsh, 800, C.ink, 1, 1);
+      pieces(CX, 1408, P2(['۱۲', '÷', '۶', '=', '۲']), 46, 800, C.ink, 1, 16);
+      pieces(CX, 1482, P2(['۳۰', '÷', '۶', '=', '۵']), 46, 800, C.ink, 1, 16);
+      T('هر دو را بر ۶ تقسیم کردیم', CX, 1552, 36, 700, '#8A5A00', 1, 1);
       g.restore();
     }
   }
@@ -577,11 +612,11 @@ window.REEL = (function () {
     pill(CX, 1130, 'عامل‌های مشترک: ۲ و ۳', 46, 900, '#8A5A00', C.yellowSoft, null,
       ea(t, 33.05, 0.4) * (1 - ea(t, 35.2, 0.3)) * k, 1);
 
-    pill(CX, 1130, 'صورت ۳ و مخرج ۲×۲ = ۴ می‌ماند', 46, 900, C.teal, C.tealSoft, null,
+    pill(CX, 1130, 'صورت ۳ و مخرج ۴ می‌ماند', 46, 900, C.teal, C.tealSoft, null,
       ea(t, 35.5, 0.4) * k, 1);
 
-    T('۱۸/۲۴ = ۳/۴', CX, 1300, 82, 900, C.violet,
-      ea(t, 35.95, 0.45) * k, 0.9 + 0.1 * bk(t, 35.95, 0.5), 'center', 'ltr');
+    pieces(CX, 1300, P2(['۱۸', '/', '۲۴', '=', '۳', '/', '۴']), 82, 900, C.violet,
+      ea(t, 35.95, 0.45) * k, 18);
   }
 
   // ---------- صحنه ۷: تمرین و پایان ----------
@@ -617,10 +652,9 @@ window.REEL = (function () {
 
     var ja = ea(t, 41.4, 0.45) * k;
     if (ja > 0.002) {
-      T('۲۰ = ۲ × ۲ × ۵', CX, 1085, 48, 800, C.violet, ja, 1, 'center', 'ltr');
-      T('۲۸ = ۲ × ۲ × ۷', CX, 1148, 48, 800, C.violet, ja, 1, 'center', 'ltr');
-      T('۲۰/۲۸ = ۵/۷', CX, 1256, 84, 900, C.teal, ja,
-        0.9 + 0.1 * bk(t, 41.4, 0.5), 'center', 'ltr');
+      pieces(CX, 1085, P2(['۲۰', '=', '۲', '×', '۲', '×', '۵']), 48, 800, C.violet, ja, 14);
+      pieces(CX, 1148, P2(['۲۸', '=', '۲', '×', '۲', '×', '۷']), 48, 800, C.violet, ja, 14);
+      pieces(CX, 1256, P2(['۲۰', '/', '۲۸', '=', '۵', '/', '۷']), 84, 900, C.teal, ja, 18);
     }
 
     var oa = ea(t, 43.3, 0.45) * k;
@@ -676,7 +710,7 @@ window.REEL = (function () {
     fraction(330, 1250, '\u06F2', '\u06F5', 130, 1, 1, C.teal);
 
     pill(CX, 1560, 'تجزیه کن ← خط بزن ← ساده کن', 44, 800, C.violet, C.violetSoft, null, 1, 1);
-    T('۳ قدم ساده، بدون اشتباه', CX, 1650, 40, 700, C.sub, 1, 1);
+    T('۳ قدم ساده، بدون اشتباه', CX, 1620, 40, 700, C.sub, 1, 1);
   }
 
   // ---------- آماده‌سازی ----------
