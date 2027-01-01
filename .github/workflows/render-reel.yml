@@ -49,3 +49,14 @@ jobs:
           git add reel.mp4 reel-cover.png poster-hook.jpg poster-cancel.jpg poster-result.jpg
           git diff --cached --quiet || git commit -m "Render fraction reel"
           git push
+
+      - name: Publish download release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view reel --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create reel --repo "$GITHUB_REPOSITORY" \
+                 --title "Fraction Reel — 1080x1920" \
+                 --notes "ریلز آموزشی ساده کردن کسر به روش تجزیه، پایه هفتم. فایل reel.mp4 برای دانلود."
+          gh release upload reel reel.mp4 reel-cover.png poster-hook.jpg poster-cancel.jpg poster-result.jpg \
+            --repo "$GITHUB_REPOSITORY" --clobber

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ریلز ساده کردن کسر — دانلود</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1230; --card:#171C45; --ink:#F4F6FF; --sub:#A9B0D6;
+    --violet:#7C63FF; --yellow:#FFC53D; --teal:#1FC98A; --line:#2A3163;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(120% 80% at 50% 0%, #1B2159 0%, var(--bg) 55%);
+    color:var(--ink);
+    font-family:'Vazirmatn',system-ui,Tahoma,sans-serif;
+    min-height:100vh; padding:22px 18px 44px;
+  }
+  .wrap{max-width:520px;margin:0 auto}
+  .brand{
+    display:inline-block;padding:7px 16px;border-radius:999px;
+    background:rgba(255,255,255,.06);border:1px solid var(--line);
+    font-size:13px;font-weight:700;color:var(--sub)
+  }
+  h1{font-size:27px;font-weight:900;margin:16px 0 6px;line-height:1.35}
+  h1 span{color:var(--yellow)}
+  p.sub{margin:0 0 18px;font-size:15px;color:var(--sub);line-height:1.9}
+  .player{
+    background:#000;border-radius:20px;overflow:hidden;
+    border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.45)
+  }
+  video{display:block;width:100%;height:auto;background:#000}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;margin:16px 0 0;padding:16px 18px;border-radius:16px;
+    font-family:inherit;font-size:18px;font-weight:800;text-decoration:none;
+    background:linear-gradient(180deg,#8E79FF,#5B3DF5);color:#fff;border:0;
+    box-shadow:0 10px 24px rgba(91,61,245,.4)
+  }
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);box-shadow:none;font-weight:700;font-size:16px}
+  .steps{
+    margin-top:22px;background:var(--card);border:1px solid var(--line);
+    border-radius:20px;padding:18px 18px 6px
+  }
+  .steps h2{font-size:16px;font-weight:800;margin:0 0 12px;color:var(--teal)}
+  .steps ol{margin:0;padding:0 18px 6px 0;font-size:15px;line-height:2.1;color:var(--sub)}
+  .steps b{color:var(--ink);font-weight:800}
+  .foot{margin-top:20px;text-align:center;font-size:13px;color:#6B74A8}
+  .foot a{color:var(--sub);text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">آموزش تخصصی ریاضی</div>
+  <h1>ریلز <span>ساده کردن کسر</span> به روش تجزیه</h1>
+  <p class="sub">ریاضی پایه هفتم — ۴۶ ثانیه، ۱۰۸۰×۱۹۲۰، آماده برای انتشار در ریلز و استوری.</p>
+
+  <div class="player">
+    <video id="v" controls preload="metadata" poster="reel-cover.png">
+      <source src="reel.mp4" type="video/mp4">
+      <source src="https://cdn.jsdelivr.net/gh/mahdiamany71-create/Fraction-Reel@main/reel.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <a class="btn" href="reel.mp4" download="reel.mp4">دانلود فایل mp4</a>
+  <a class="btn ghost" href="reel.mp4" target="_blank" rel="noopener">باز کردن فایل در تب جدید</a>
+
+  <div class="steps">
+    <h2>اگر دانلود مستقیم کار نکرد</h2>
+    <ol>
+      <li>روی ویدیوی بالا بزن تا <b>پخش تمام‌صفحه</b> باز شود.</li>
+      <li>در پلیر، دکمه‌ی <b>اشتراک‌گذاری (Share)</b> یا گزینه‌ی سه‌نقطه را بزن.</li>
+      <li><b>Save Video</b> را بزن تا در گالری ذخیره شود، یا <b>Save to Files</b> تا در فایل‌ها بماند.</li>
+    </ol>
+  </div>
+
+  <p class="foot">کاور و پوسترها هم در مخزن هستند — <a href="reel-cover.png" download="reel-cover.png">دانلود کاور</a></p>
+
+</div>
+</body>
+</html>
